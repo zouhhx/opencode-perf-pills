@@ -68,7 +68,7 @@ https://github.com/zouhhx/opencode-perf-pills
 本地路径加载：
 
 ```sh
-opencode plugin add D:\plugin\metrics-fork
+opencode plugin add D:\plugin\perf-pills
 ```
 
 或在全局 `opencode.json(c)` 中写入绝对路径：
@@ -76,7 +76,7 @@ opencode plugin add D:\plugin\metrics-fork
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["D:/plugin/metrics-fork"]
+  "plugins": ["D:/plugin/perf-pills"]
 }
 ```
 
