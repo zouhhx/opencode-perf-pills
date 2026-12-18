@@ -1,0 +1,6 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "opencode-perf-pills"
+name = "OpenCode Perf Pills"
+version = "1.0.0"
+contract = "1.15"
+description = "Composer pills for session duration, generation speed, TTFT, and token cache metrics."

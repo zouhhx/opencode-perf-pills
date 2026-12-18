@@ -1,0 +1,48 @@
+{
+  "name": "opencode-perf-pills",
+  "version": "1.0.0",
+  "description": "OpenCode Desktop composer pills for duration, generation speed, TTFT, cache hit rate, and token usage.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zouhhx/opencode-perf-pills.git"
+  },
+  "homepage": "https://github.com/zouhhx/opencode-perf-pills#readme",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "desktop",
+    "metrics",
+    "performance",
+    "tokens",
+    "cache",
+    "ttft",
+    "subagent"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "index.ts",
+    "src",
+    "gui",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@opencode/plugin": ">=2.4.2 <3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}
