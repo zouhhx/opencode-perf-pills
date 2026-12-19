@@ -54,7 +54,7 @@ const ROW_DETAIL = Object.freeze({
   weight: "medium",
   lineHeight: 14,
   tracking: 0.05,
-  color: "text-muted",
+  color: "text-base",
   noWrap: true,
   tabular: true,
 });
@@ -63,7 +63,7 @@ const HEADING = Object.freeze({
   weight: "medium",
   lineHeight: 15,
   tracking: 0.05,
-  color: "text-faint",
+  color: "text-muted",
   wrap: true,
   maxLines: 3,
 });
@@ -75,7 +75,6 @@ function menuRow(row) {
       ui.box({ w: 16, h: 16, shrink: true, center: true }, [
         ui.icon(row.icon, {
           size: 14,
-          color: row.tone ? undefined : "icon-weak",
           tone: row.tone,
         }),
       ])
@@ -109,7 +108,6 @@ function menuRow(row) {
       gap: 8,
       align: "center",
       radius: 4,
-      opacity: 0.5,
     },
     children
   );
@@ -128,6 +126,7 @@ module.exports = plugin.defineWindow((ctx) => {
   const Sessions = ctx.GetService("Sessions");
   const Server = ctx.GetService("Server");
   const System = ctx.GetService("System");
+  const Theme = ctx.GetService("Theme");
 
   const metrics = new Map();
   const liveSteps = new Map();
@@ -146,6 +145,12 @@ module.exports = plugin.defineWindow((ctx) => {
 
   const nowMs = () => System.Now();
   const keyOf = (serverKey, sessionId) => `${serverKey ?? ""}\n${sessionId}`;
+
+  function themeKey() {
+    if (!Theme || typeof Theme.Current !== "function") return "";
+    const info = Theme.Current();
+    return info ? `${info.id}:${info.scheme}` : "";
+  }
 
   function hasRunningMetric() {
     for (const value of metrics.values()) {
@@ -175,6 +180,12 @@ module.exports = plugin.defineWindow((ctx) => {
       timer = null;
     }
   });
+
+  if (Theme && Theme.Changed) {
+    Theme.Changed.Connect(() => {
+      if (!disposed) changed.Fire();
+    });
+  }
 
   // ---------------------------------------------------------------------------
   // Message cache (assistant/compaction messages with tokens and timestamps)
@@ -981,7 +992,7 @@ module.exports = plugin.defineWindow((ctx) => {
       };
     },
     renderMenu(view, props) {
-      return view.Memo(`metrics-duration-menu-${props.sessionId}`, `${props.sessionId}:${changed.Version()}`, () => {
+      return view.Memo(`metrics-duration-menu-${props.sessionId}`, `${props.sessionId}:${themeKey()}:${changed.Version()}`, () => {
         const current = metricsView(props.sessionId);
         if (!current || current.loading) return null;
         return ui.col({ key: "metrics-menu", w: "full" }, menuNodes(current.timeMenuTitle, current.timeRows));
@@ -1005,7 +1016,7 @@ module.exports = plugin.defineWindow((ctx) => {
       };
     },
     renderMenu(view, props) {
-      return view.Memo(`metrics-speed-menu-${props.sessionId}`, `${props.sessionId}:${changed.Version()}`, () => {
+      return view.Memo(`metrics-speed-menu-${props.sessionId}`, `${props.sessionId}:${themeKey()}:${changed.Version()}`, () => {
         const current = metricsView(props.sessionId);
         if (!current || current.loading) return null;
         return ui.col({ key: "metrics-menu", w: "full" }, menuNodes(current.speedMenuTitle, current.speedRows));
@@ -1029,7 +1040,7 @@ module.exports = plugin.defineWindow((ctx) => {
       };
     },
     renderMenu(view, props) {
-      return view.Memo(`metrics-cache-menu-${props.sessionId}`, `${props.sessionId}:${changed.Version()}`, () => {
+      return view.Memo(`metrics-cache-menu-${props.sessionId}`, `${props.sessionId}:${themeKey()}:${changed.Version()}`, () => {
         const current = metricsView(props.sessionId);
         if (!current || current.loading) return null;
         return ui.col({ key: "metrics-menu", w: "full" }, menuNodes(current.cacheTitle, current.cacheRows));
